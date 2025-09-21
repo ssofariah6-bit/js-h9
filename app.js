@@ -22,19 +22,14 @@ const port = 3000;
 //guna ejs
 app.set('view engine', 'ejs');
 app.use(expressLayouts);
+app.use(express.static(__dirname));
 app.set('layout', 'layouts/main-layout');
 app.get('/', (req, res) => {
 // res.sendFile('./index.html', {root: __dirname});
     const mahasiswa = [
-        {nama : 'Ade',
-            email : 'ade@gmail.com',
-        },
-        {nama : 'Asep',
-            email : 'asep@gmail.com',
-        },
-        {nama : 'Agus',
-            email : 'agus@gmail.com',
-        },
+        {nama : 'Ade', email : 'ade@gmail.com',},
+        {nama : 'Asep', email : 'asep@gmail.com',},
+        {nama : 'Agus', email : 'agus@gmail.com',},
     ];
 
     res.render('index', {
